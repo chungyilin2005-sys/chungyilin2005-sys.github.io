@@ -1,0 +1,41 @@
+/* NoUploadWeb 首頁、關於本站、隱私權政策共用的樣式（工具頁不用這個檔） */
+:root {
+  --bg: #fbfaf7; --fg: #1f2328; --muted: #5d6470; --line: #dedad2;
+  --card: #ffffff; --accent: #1f6f5c; --chip: #eef4f1;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #15181c; --fg: #e8e6e1; --muted: #a6adb7; --line: #30353c;
+    --card: #1c2026; --accent: #6fcfb2; --chip: #1f2c28; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg);
+  font: 16px/1.7 system-ui, -apple-system, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; }
+a { color: var(--accent); }
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 18px; }
+header.top { padding: 40px 0 8px; }
+header.top .brand { font-size: 28px; font-weight: 800; letter-spacing: .5px; margin: 0; }
+header.top .brand a { color: inherit; text-decoration: none; }
+header.top .tagline { margin: 4px 0 0; color: var(--muted); font-size: 17px; }
+h2 { font-size: 20px; margin: 32px 0 12px; }
+.sub { color: var(--muted); font-size: 14px; margin: -6px 0 12px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; list-style: none; margin: 0; padding: 0; }
+.card { display: block; height: 100%; padding: 14px 16px; background: var(--card); border: 1px solid var(--line);
+  border-radius: 14px; color: inherit; text-decoration: none; }
+.card:hover, .card:focus-visible { border-color: var(--accent); }
+.card b { display: block; font-size: 17px; }
+.card .d { display: block; color: var(--muted); font-size: 14px; margin: 2px 0 8px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-size: 12px; padding: 1px 8px; border-radius: 99px; background: var(--chip); color: var(--fg); }
+.tag.new { background: var(--accent); color: var(--bg); }
+.scenes { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 4px; }
+.scenes button { font: inherit; font-size: 15px; padding: 6px 14px; border-radius: 99px; border: 1px solid var(--line);
+  background: var(--card); color: var(--fg); cursor: pointer; }
+.scenes button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+[hidden] { display: none !important; }
+article.page { max-width: 720px; padding-bottom: 24px; }
+article.page h1 { font-size: 26px; margin: 8px 0 16px; }
+article.page h2 { font-size: 19px; }
+footer.site { margin: 48px 0 0; padding: 20px 0 36px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+footer.site a { color: inherit; }
+footer.site nav { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-bottom: 8px; }

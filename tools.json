@@ -1,0 +1,179 @@
+{
+  "site": {
+    "name": "NoUploadWeb",
+    "url": "https://nouploadweb.com",
+    "tagline": "免費、免註冊，資料只留在你的瀏覽器"
+  },
+  "categories": [
+    { "id": "life", "name": "生活與效率" },
+    { "id": "fitness", "name": "運動與計時" },
+    { "id": "language", "name": "語言" },
+    { "id": "calm", "name": "靜心與經典" },
+    { "id": "fun", "name": "好玩與學新東西" },
+    { "id": "student", "name": "學生站" }
+  ],
+  "scenes": [
+    { "id": "exercise", "name": "運動一下" },
+    { "id": "sleep", "name": "睡前放鬆" },
+    { "id": "travel", "name": "出國旅行" },
+    { "id": "learn", "name": "學語言" },
+    { "id": "shopping", "name": "出門買東西" },
+    { "id": "play", "name": "玩一下" }
+  ],
+  "tools": [
+    {
+      "id": "shopping-list",
+      "name": "購物清單",
+      "desc": "逐項打勾的手機買菜清單，買過的自動記成常買，沒網路也能用。",
+      "category": "life",
+      "scenes": ["shopping", "travel"],
+      "related": ["countdown-timer", "mp3-bookmark-player"],
+      "tags": ["可離線", "可裝到主畫面"],
+      "added": "2026-12-20",
+      "show": true
+    },
+    {
+      "id": "mp3-bookmark-player",
+      "name": "MP3 時間軸書籤播放器",
+      "desc": "在音檔時間軸上加書籤、A-B 段落循環、剪出片段，聽課和練聽力用。",
+      "category": "life",
+      "scenes": ["learn"],
+      "related": ["kaikou-project", "countdown-timer"],
+      "tags": ["檔案不上傳"],
+      "added": "2026-12-19",
+      "show": true
+    },
+    {
+      "id": "bodyweight-20min",
+      "name": "每日 20 分鐘徒手健身",
+      "desc": "不用器材的每日課表，有暖身、收操、語音提示和訓練紀錄。",
+      "category": "fitness",
+      "scenes": ["exercise"],
+      "related": ["workout-timer", "meditation-player"],
+      "tags": ["有語音", "可離線", "可裝到主畫面"],
+      "added": "2026-12-14",
+      "show": true
+    },
+    {
+      "id": "workout-timer",
+      "name": "核心燃脂計時",
+      "desc": "選 2 到 30 分鐘，自動排好燃脂與核心交替的間歇課表，另有銀髮版。",
+      "category": "fitness",
+      "scenes": ["exercise"],
+      "related": ["bodyweight-20min", "countdown-timer"],
+      "tags": ["有動作示範"],
+      "added": "2026-12-19",
+      "show": true
+    },
+    {
+      "id": "countdown-timer",
+      "name": "倒數計時器",
+      "desc": "計時響鈴、睡眠模式（播自己的錄音，時間到自動停）和節拍器三合一。",
+      "category": "fitness",
+      "scenes": ["exercise", "sleep"],
+      "related": ["workout-timer", "meditation-player"],
+      "tags": ["有語音喊數"],
+      "added": "2026-12-19",
+      "show": true
+    },
+    {
+      "id": "kaikou-project",
+      "name": "開口說：旅行英文",
+      "desc": "每天幾句機場、飯店、點餐會用到的英文，先自己說再聽答案、錄音跟讀。",
+      "category": "language",
+      "scenes": ["travel", "learn"],
+      "related": ["kana-quiz", "korean-quiz"],
+      "tags": ["有語音"],
+      "added": "2026-12-19",
+      "show": true
+    },
+    {
+      "id": "kana-quiz",
+      "name": "50 音練習帖",
+      "desc": "日文平假名、片假名刷題、單字閱讀和筆順書寫，依記憶曲線安排複習。",
+      "category": "language",
+      "scenes": ["travel", "learn"],
+      "related": ["korean-quiz", "kaikou-project"],
+      "tags": ["可離線", "可裝到主畫面"],
+      "added": "2026-12-19",
+      "show": true
+    },
+    {
+      "id": "korean-quiz",
+      "name": "說法階梯：韓文敬語",
+      "desc": "同一句話的正式、一般、半語三種說法，練到一看句尾就知道是哪一種。",
+      "category": "language",
+      "scenes": ["travel", "learn"],
+      "related": ["kana-quiz", "kaikou-project"],
+      "tags": ["有錯題本"],
+      "added": "2026-12-19",
+      "show": true
+    },
+    {
+      "id": "wordmaster",
+      "name": "英文單字測驗",
+      "desc": "載入自己的單字題庫來測驗，適合老師或自學者自備題目使用。",
+      "category": "language",
+      "scenes": ["learn"],
+      "related": ["readingComprehension", "vocab-quiz"],
+      "tags": ["要自備題庫"],
+      "added": "2026-12-19",
+      "show": true
+    },
+    {
+      "id": "readingComprehension",
+      "name": "英文閱讀測驗",
+      "desc": "載入自己的閱讀測驗題庫（JSON），可朗讀題目、計分。",
+      "category": "language",
+      "scenes": ["learn"],
+      "related": ["wordmaster", "vocab-quiz"],
+      "tags": ["要自備題庫"],
+      "added": "2026-12-19",
+      "show": true
+    },
+    {
+      "id": "meditation-player",
+      "name": "冥想引導播放器",
+      "desc": "呼吸覺察、方塊呼吸、身體掃描、睡前放鬆等引導，可選 3、5、10 分鐘。",
+      "category": "calm",
+      "scenes": ["sleep", "exercise"],
+      "related": ["xinjing", "countdown-timer"],
+      "tags": ["有語音", "可離線", "可裝到主畫面"],
+      "added": "2026-12-19",
+      "show": true
+    },
+    {
+      "id": "daodejing",
+      "name": "道德經",
+      "desc": "八十一章原文朗讀、描字、白話與黃元吉注釋。",
+      "category": "calm",
+      "scenes": ["sleep"],
+      "related": ["xinjing", "meditation-player"],
+      "tags": ["有朗讀"],
+      "added": "2026-12-19",
+      "show": true
+    },
+    {
+      "id": "xinjing",
+      "name": "般若波羅蜜多心經",
+      "desc": "心經朗讀、描字、註解與白話，可存成圖片。",
+      "category": "calm",
+      "scenes": ["sleep"],
+      "related": ["daodejing", "meditation-player"],
+      "tags": ["有朗讀"],
+      "added": "2026-12-19",
+      "show": true
+    },
+    {
+      "id": "vocab-quiz",
+      "name": "學測英文單字練習",
+      "desc": "整理自歷屆學測與指考英文試題的高頻單字與片語，給高中生練習。",
+      "category": "student",
+      "scenes": ["learn"],
+      "related": ["wordmaster", "kaikou-project"],
+      "tags": ["給高中生"],
+      "added": "2026-12-19",
+      "show": true
+    }
+  ]
+}

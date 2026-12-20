@@ -1,1 +1,186 @@
-NoUploadWeb 建置中
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NoUploadWeb｜免費、免註冊、資料不上傳的網頁小工具</title>
+<meta name="description" content="NoUploadWeb 收集免費的網頁小工具：購物清單、運動計時、語言練習、冥想與經典讀誦。免註冊、免下載，所有資料只存在你自己的瀏覽器，不會上傳。">
+<link rel="canonical" href="https://nouploadweb.com/">
+<meta property="og:title" content="NoUploadWeb">
+<meta property="og:description" content="免費、免註冊，資料只留在你的瀏覽器">
+<meta property="og:url" content="https://nouploadweb.com/">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="/shared/site.css">
+</head>
+<body>
+<!-- 這個檔案由 scripts/build.mjs 從 tools.json 產生，請不要直接修改，改 tools.json 後重跑 node scripts/build.mjs -->
+<div class="wrap">
+  <header class="top">
+    <p class="brand"><a href="/">NoUploadWeb</a></p>
+    <p class="tagline">免費、免註冊，資料只留在你的瀏覽器</p>
+  </header>
+
+  <section id="recent" hidden>
+    <h2>你最近用過</h2>
+    <ul class="grid" id="recentList"></ul>
+  </section>
+
+  <section id="sceneBox">
+    <h2>今天想做什麼？</h2>
+    <p class="sub">點一下，只看適合的工具；再點一次回到全部。</p>
+    <div class="scenes">
+      <button type="button" data-scene="exercise" aria-pressed="false">運動一下</button>
+      <button type="button" data-scene="sleep" aria-pressed="false">睡前放鬆</button>
+      <button type="button" data-scene="travel" aria-pressed="false">出國旅行</button>
+      <button type="button" data-scene="learn" aria-pressed="false">學語言</button>
+      <button type="button" data-scene="shopping" aria-pressed="false">出門買東西</button>
+    </div>
+  </section>
+
+  <section class="cat" data-cat="life">
+    <h2>生活與效率</h2>
+    <ul class="grid">
+      <li><a class="card" href="/shopping-list/" data-id="shopping-list" data-scenes="shopping travel">
+        <b>購物清單</b>
+        <span class="d">逐項打勾的手機買菜清單，買過的自動記成常買，沒網路也能用。</span>
+        <span class="tags"><span class="tag">可離線</span><span class="tag">可裝到主畫面</span></span>
+      </a></li>
+      <li><a class="card" href="/mp3-bookmark-player/" data-id="mp3-bookmark-player" data-scenes="learn">
+        <b>MP3 時間軸書籤播放器</b>
+        <span class="d">在音檔時間軸上加書籤、A-B 段落循環、剪出片段，聽課和練聽力用。</span>
+        <span class="tags"><span class="tag">檔案不上傳</span></span>
+      </a></li>
+    </ul>
+  </section>
+
+  <section class="cat" data-cat="fitness">
+    <h2>運動與計時</h2>
+    <ul class="grid">
+      <li><a class="card" href="/bodyweight-20min/" data-id="bodyweight-20min" data-scenes="exercise">
+        <b>每日 20 分鐘徒手健身</b>
+        <span class="d">不用器材的每日課表，有暖身、收操、語音提示和訓練紀錄。</span>
+        <span class="tags"><span class="tag">有語音</span><span class="tag">可離線</span><span class="tag">可裝到主畫面</span></span>
+      </a></li>
+      <li><a class="card" href="/workout-timer/" data-id="workout-timer" data-scenes="exercise">
+        <b>核心燃脂計時</b>
+        <span class="d">選 2 到 30 分鐘，自動排好燃脂與核心交替的間歇課表，另有銀髮版。</span>
+        <span class="tags"><span class="tag">有動作示範</span></span>
+      </a></li>
+      <li><a class="card" href="/countdown-timer/" data-id="countdown-timer" data-scenes="exercise sleep">
+        <b>倒數計時器</b>
+        <span class="d">計時響鈴、睡眠模式（播自己的錄音，時間到自動停）和節拍器三合一。</span>
+        <span class="tags"><span class="tag">有語音喊數</span></span>
+      </a></li>
+    </ul>
+  </section>
+
+  <section class="cat" data-cat="language">
+    <h2>語言</h2>
+    <ul class="grid">
+      <li><a class="card" href="/kaikou-project/" data-id="kaikou-project" data-scenes="travel learn">
+        <b>開口說：旅行英文</b>
+        <span class="d">每天幾句機場、飯店、點餐會用到的英文，先自己說再聽答案、錄音跟讀。</span>
+        <span class="tags"><span class="tag">有語音</span></span>
+      </a></li>
+      <li><a class="card" href="/kana-quiz/" data-id="kana-quiz" data-scenes="travel learn">
+        <b>50 音練習帖</b>
+        <span class="d">日文平假名、片假名刷題、單字閱讀和筆順書寫，依記憶曲線安排複習。</span>
+        <span class="tags"><span class="tag">可離線</span><span class="tag">可裝到主畫面</span></span>
+      </a></li>
+      <li><a class="card" href="/korean-quiz/" data-id="korean-quiz" data-scenes="travel learn">
+        <b>說法階梯：韓文敬語</b>
+        <span class="d">同一句話的正式、一般、半語三種說法，練到一看句尾就知道是哪一種。</span>
+        <span class="tags"><span class="tag">有錯題本</span></span>
+      </a></li>
+      <li><a class="card" href="/wordmaster/" data-id="wordmaster" data-scenes="learn">
+        <b>英文單字測驗</b>
+        <span class="d">載入自己的單字題庫來測驗，適合老師或自學者自備題目使用。</span>
+        <span class="tags"><span class="tag">要自備題庫</span></span>
+      </a></li>
+      <li><a class="card" href="/readingComprehension/" data-id="readingComprehension" data-scenes="learn">
+        <b>英文閱讀測驗</b>
+        <span class="d">載入自己的閱讀測驗題庫（JSON），可朗讀題目、計分。</span>
+        <span class="tags"><span class="tag">要自備題庫</span></span>
+      </a></li>
+    </ul>
+  </section>
+
+  <section class="cat" data-cat="calm">
+    <h2>靜心與經典</h2>
+    <ul class="grid">
+      <li><a class="card" href="/meditation-player/" data-id="meditation-player" data-scenes="sleep exercise">
+        <b>冥想引導播放器</b>
+        <span class="d">呼吸覺察、方塊呼吸、身體掃描、睡前放鬆等引導，可選 3、5、10 分鐘。</span>
+        <span class="tags"><span class="tag">有語音</span><span class="tag">可離線</span><span class="tag">可裝到主畫面</span></span>
+      </a></li>
+      <li><a class="card" href="/daodejing/" data-id="daodejing" data-scenes="sleep">
+        <b>道德經</b>
+        <span class="d">八十一章原文朗讀、描字、白話與黃元吉注釋。</span>
+        <span class="tags"><span class="tag">有朗讀</span></span>
+      </a></li>
+      <li><a class="card" href="/xinjing/" data-id="xinjing" data-scenes="sleep">
+        <b>般若波羅蜜多心經</b>
+        <span class="d">心經朗讀、描字、註解與白話，可存成圖片。</span>
+        <span class="tags"><span class="tag">有朗讀</span></span>
+      </a></li>
+    </ul>
+  </section>
+
+  <section class="cat" data-cat="student">
+    <h2>學生站</h2>
+    <ul class="grid">
+      <li><a class="card" href="/vocab-quiz/" data-id="vocab-quiz" data-scenes="learn">
+        <b>學測英文單字練習</b>
+        <span class="d">整理自歷屆學測與指考英文試題的高頻單字與片語，給高中生練習。</span>
+        <span class="tags"><span class="tag">給高中生</span></span>
+      </a></li>
+    </ul>
+  </section>
+
+  <footer class="site">
+    <nav>
+      <a href="/about/">關於本站</a>
+      <a href="/privacy/">隱私權政策</a>
+      <a href="https://github.com/chungyilin2005-sys/chungyilin2005-sys.github.io/issues">意見回饋</a>
+    </nav>
+    <p>本站所有工具免費使用，在你的瀏覽器裡執行，你輸入的內容不會傳到任何伺服器。</p>
+  </footer>
+</div>
+<script>
+(function () {
+  var TOOLS = {"shopping-list":{"name":"購物清單","desc":"逐項打勾的手機買菜清單，買過的自動記成常買，沒網路也能用。"},"mp3-bookmark-player":{"name":"MP3 時間軸書籤播放器","desc":"在音檔時間軸上加書籤、A-B 段落循環、剪出片段，聽課和練聽力用。"},"bodyweight-20min":{"name":"每日 20 分鐘徒手健身","desc":"不用器材的每日課表，有暖身、收操、語音提示和訓練紀錄。"},"workout-timer":{"name":"核心燃脂計時","desc":"選 2 到 30 分鐘，自動排好燃脂與核心交替的間歇課表，另有銀髮版。"},"countdown-timer":{"name":"倒數計時器","desc":"計時響鈴、睡眠模式（播自己的錄音，時間到自動停）和節拍器三合一。"},"kaikou-project":{"name":"開口說：旅行英文","desc":"每天幾句機場、飯店、點餐會用到的英文，先自己說再聽答案、錄音跟讀。"},"kana-quiz":{"name":"50 音練習帖","desc":"日文平假名、片假名刷題、單字閱讀和筆順書寫，依記憶曲線安排複習。"},"korean-quiz":{"name":"說法階梯：韓文敬語","desc":"同一句話的正式、一般、半語三種說法，練到一看句尾就知道是哪一種。"},"wordmaster":{"name":"英文單字測驗","desc":"載入自己的單字題庫來測驗，適合老師或自學者自備題目使用。"},"readingComprehension":{"name":"英文閱讀測驗","desc":"載入自己的閱讀測驗題庫（JSON），可朗讀題目、計分。"},"meditation-player":{"name":"冥想引導播放器","desc":"呼吸覺察、方塊呼吸、身體掃描、睡前放鬆等引導，可選 3、5、10 分鐘。"},"daodejing":{"name":"道德經","desc":"八十一章原文朗讀、描字、白話與黃元吉注釋。"},"xinjing":{"name":"般若波羅蜜多心經","desc":"心經朗讀、描字、註解與白話，可存成圖片。"},"vocab-quiz":{"name":"學測英文單字練習","desc":"整理自歷屆學測與指考英文試題的高頻單字與片語，給高中生練習。"}};
+  // 你最近用過：工具頁尾的 /shared/nuw.js 會記下 nuw:recent（只有工具 id 和時間）
+  try {
+    var rec = JSON.parse(localStorage.getItem('nuw:recent') || '[]').filter(function (r) { return r && TOOLS[r.id]; }).slice(0, 4);
+    if (rec.length) {
+      var ul = document.getElementById('recentList');
+      rec.forEach(function (r) {
+        var t = TOOLS[r.id], li = document.createElement('li'), a = document.createElement('a');
+        a.className = 'card'; a.href = '/' + r.id + '/';
+        var b = document.createElement('b'); b.textContent = t.name;
+        var d = document.createElement('span'); d.className = 'd'; d.textContent = t.desc;
+        a.appendChild(b); a.appendChild(d); li.appendChild(a); ul.appendChild(li);
+      });
+      document.getElementById('recent').hidden = false;
+    }
+  } catch (e) {}
+  // 今天想做什麼：依情境篩選卡片
+  var btns = document.querySelectorAll('.scenes button');
+  function apply(scene) {
+    btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.scene === scene)); });
+    document.querySelectorAll('.cat').forEach(function (sec) {
+      var any = false;
+      sec.querySelectorAll('.card').forEach(function (c) {
+        var ok = !scene || c.dataset.scenes.split(' ').indexOf(scene) >= 0;
+        c.parentNode.hidden = !ok; if (ok) any = true;
+      });
+      sec.hidden = !any;
+    });
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () { apply(b.getAttribute('aria-pressed') === 'true' ? null : b.dataset.scene); });
+  });
+})();
+</script>
+</body>
+</html>
