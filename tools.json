@@ -55,6 +55,14 @@
     {
       "id": "play",
       "name": "玩一下"
+    },
+    {
+      "id": "work",
+      "name": "工作上用"
+    },
+    {
+      "id": "explore",
+      "name": "學點新知"
     }
   ],
   "tools": [
@@ -333,6 +341,207 @@
         "給高中生"
       ],
       "added": "2026-12-19",
+      "show": true,
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "travel-expense",
+      "name": "出差費隨手記",
+      "desc": "出差的交通、住宿、雜支隨手記，自動加總，可匯出報帳。",
+      "category": "life",
+      "scenes": [
+        "travel",
+        "work"
+      ],
+      "related": [
+        "shopping-list",
+        "pdf-unlock"
+      ],
+      "tags": [
+        "可離線",
+        "可裝到主畫面"
+      ],
+      "added": "2026-12-20",
+      "show": true,
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "pdf-unlock",
+      "name": "PDF 密碼解除工具",
+      "desc": "輸入已知密碼，把加密的帳單 PDF 存成免密碼新檔；封鎖對外連線。",
+      "category": "life",
+      "scenes": [
+        "work"
+      ],
+      "related": [
+        "travel-expense",
+        "tw-cn-convert"
+      ],
+      "tags": [
+        "不連網",
+        "可下載離線用"
+      ],
+      "added": "2026-12-20",
+      "show": true,
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "tw-cn-convert",
+      "name": "繁簡轉換台",
+      "desc": "貼上繁體即時轉簡體，可連用語一起轉，並標出改動的字。",
+      "category": "language",
+      "scenes": [
+        "work"
+      ],
+      "related": [
+        "pdf-unlock",
+        "wordmaster"
+      ],
+      "tags": [
+        "文字不上傳"
+      ],
+      "added": "2026-12-20",
+      "show": true,
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "chiptune-studio",
+      "name": "8-bit 音樂工作室",
+      "desc": "在格子上點一點，就能編出復古電玩風的 8-bit 音樂。",
+      "category": "fun",
+      "scenes": [
+        "play"
+      ],
+      "related": [
+        "marble-adventure",
+        "penguin-slide"
+      ],
+      "tags": [
+        "可離線",
+        "可裝到主畫面"
+      ],
+      "added": "2026-12-20",
+      "show": true,
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "penguin-slide",
+      "name": "圓圓滑回家",
+      "desc": "滑動讓小企鵝在冰面上一路滑回家，撞到東西才停的益智小遊戲。",
+      "category": "fun",
+      "scenes": [
+        "play"
+      ],
+      "related": [
+        "marble-adventure",
+        "chiptune-studio"
+      ],
+      "tags": [
+        "可離線",
+        "可裝到主畫面"
+      ],
+      "added": "2026-12-20",
+      "show": true,
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "marble-adventure",
+      "name": "彈珠大冒險",
+      "desc": "往後拉、放手發射，借風借浪把彈珠送進終點，共 16 關。",
+      "category": "fun",
+      "scenes": [
+        "play"
+      ],
+      "related": [
+        "penguin-slide",
+        "chiptune-studio"
+      ],
+      "tags": [
+        "可離線",
+        "可裝到主畫面"
+      ],
+      "added": "2026-12-20",
+      "show": true,
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "camera-exposure",
+      "name": "單眼相機曝光入門",
+      "desc": "轉轉光圈、快門、ISO，即時看照片怎麼變，附情境設定速查。",
+      "category": "fun",
+      "scenes": [
+        "explore",
+        "travel"
+      ],
+      "related": [
+        "little-photographer",
+        "relativity-class"
+      ],
+      "tags": [
+        "可離線",
+        "可裝到主畫面"
+      ],
+      "added": "2026-12-20",
+      "show": true,
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "little-photographer",
+      "name": "小小攝影師冒險教室",
+      "desc": "給小朋友的相機課：一站一站玩懂光圈、快門、構圖，拿結業證書。",
+      "category": "fun",
+      "scenes": [
+        "explore"
+      ],
+      "related": [
+        "camera-exposure",
+        "relativity-class"
+      ],
+      "tags": [
+        "可離線",
+        "可裝到主畫面"
+      ],
+      "added": "2026-12-20",
+      "show": true,
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "relativity-class",
+      "name": "星際效應學相對論",
+      "desc": "光鐘、黑洞、蟲洞互動實驗，一關一關學懂相對論。",
+      "category": "fun",
+      "scenes": [
+        "explore"
+      ],
+      "related": [
+        "attention-classroom",
+        "little-photographer"
+      ],
+      "tags": [
+        "可離線",
+        "可裝到主畫面"
+      ],
+      "added": "2026-12-20",
+      "show": true,
+      "updated": "2026-12-20"
+    },
+    {
+      "id": "attention-classroom",
+      "name": "Transformer 注意力互動教室",
+      "desc": "點一個字看 AI 的注意力，親手算 Q、K、V，讀懂大型語言模型。",
+      "category": "student",
+      "scenes": [
+        "explore"
+      ],
+      "related": [
+        "relativity-class",
+        "vocab-quiz"
+      ],
+      "tags": [
+        "可離線",
+        "可裝到主畫面"
+      ],
+      "added": "2026-12-20",
       "show": true,
       "updated": "2026-12-20"
     }
