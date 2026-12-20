@@ -224,44 +224,6 @@
       "updated": "2026-12-20"
     },
     {
-      "id": "wordmaster",
-      "name": "英文單字測驗",
-      "desc": "載入自己的單字題庫來測驗，適合老師或自學者自備題目使用。",
-      "category": "language",
-      "scenes": [
-        "learn"
-      ],
-      "related": [
-        "readingComprehension",
-        "vocab-quiz"
-      ],
-      "tags": [
-        "要自備題庫"
-      ],
-      "added": "2026-12-19",
-      "show": true,
-      "updated": "2026-12-20"
-    },
-    {
-      "id": "readingComprehension",
-      "name": "英文閱讀測驗",
-      "desc": "載入自己的閱讀測驗題庫（JSON），可朗讀題目、計分。",
-      "category": "language",
-      "scenes": [
-        "learn"
-      ],
-      "related": [
-        "wordmaster",
-        "vocab-quiz"
-      ],
-      "tags": [
-        "要自備題庫"
-      ],
-      "added": "2026-12-19",
-      "show": true,
-      "updated": "2026-12-20"
-    },
-    {
       "id": "meditation-player",
       "name": "冥想引導播放器",
       "desc": "呼吸覺察、方塊呼吸、身體掃描、睡前放鬆等引導，可選 3、5、10 分鐘。",
@@ -330,8 +292,8 @@
         "learn"
       ],
       "related": [
-        "wordmaster",
-        "kaikou-project"
+        "kaikou-project",
+        "kana-quiz"
       ],
       "tags": [
         "給高中生"
@@ -347,8 +309,8 @@
       "category": "language",
       "scenes": [],
       "related": [
-        "wordmaster",
-        "kana-quiz"
+        "kana-quiz",
+        "kaikou-project"
       ],
       "tags": [
         "文字不上傳"
