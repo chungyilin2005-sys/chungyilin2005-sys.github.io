@@ -57,10 +57,6 @@
       "name": "玩一下"
     },
     {
-      "id": "work",
-      "name": "工作上用"
-    },
-    {
       "id": "explore",
       "name": "學點新知"
     }
@@ -345,57 +341,14 @@
       "updated": "2026-12-20"
     },
     {
-      "id": "travel-expense",
-      "name": "出差費隨手記",
-      "desc": "出差的交通、住宿、雜支隨手記，自動加總，可匯出報帳。",
-      "category": "life",
-      "scenes": [
-        "travel",
-        "work"
-      ],
-      "related": [
-        "shopping-list",
-        "pdf-unlock"
-      ],
-      "tags": [
-        "可離線",
-        "可裝到主畫面"
-      ],
-      "added": "2026-12-20",
-      "show": true,
-      "updated": "2026-12-20"
-    },
-    {
-      "id": "pdf-unlock",
-      "name": "PDF 密碼解除工具",
-      "desc": "輸入已知密碼，把加密的帳單 PDF 存成免密碼新檔；封鎖對外連線。",
-      "category": "life",
-      "scenes": [
-        "work"
-      ],
-      "related": [
-        "travel-expense",
-        "tw-cn-convert"
-      ],
-      "tags": [
-        "不連網",
-        "可下載離線用"
-      ],
-      "added": "2026-12-20",
-      "show": true,
-      "updated": "2026-12-20"
-    },
-    {
       "id": "tw-cn-convert",
       "name": "繁簡轉換台",
       "desc": "貼上繁體即時轉簡體，可連用語一起轉，並標出改動的字。",
       "category": "language",
-      "scenes": [
-        "work"
-      ],
+      "scenes": [],
       "related": [
-        "pdf-unlock",
-        "wordmaster"
+        "wordmaster",
+        "kana-quiz"
       ],
       "tags": [
         "文字不上傳"
