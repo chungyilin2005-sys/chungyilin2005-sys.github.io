@@ -24,7 +24,7 @@ NoUploadWeb: Free, privacy-first browser web tools. 100% client-side processing 
    <script src="/shared/nuw.js" defer></script>
    ```
 
-2. 在 `tools.json` 的 `tools` 加一筆（`id` 就是 repo 名稱）。
+2. 在 `tools.json` 的 `tools` 加一筆（`id` 就是 repo 名稱）。改了某個工具時，把那一筆的 `updated` 改成當天日期（sitemap 的 lastmod 用它，Google 只在日期一直正確時才採用）。
 3. 執行 `node scripts/build.mjs`，把 `tools.json`、`index.html`、`sitemap.xml` 一起 commit。
 
 暫時下架：把那一筆的 `show` 改成 `false`，再跑一次 `node scripts/build.mjs`。

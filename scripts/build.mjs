@@ -56,13 +56,20 @@ const html = `<!DOCTYPE html>
 <meta property="og:description" content="${esc(site.tagline)}">
 <meta property="og:url" content="${esc(site.url)}/">
 <meta property="og:type" content="website">
+<meta property="og:image" content="${esc(site.url)}/icons/icon-512.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="stylesheet" href="/shared/site.css">
+<script type="application/ld+json">
+${JSON.stringify({"@context":"https://schema.org","@type":"WebSite",name:site.name,alternateName:["nouploadweb.com"],url:site.url+"/",inLanguage:"zh-Hant-TW",description:site.tagline})}
+</script>
 </head>
 <body>
 <!-- 這個檔案由 scripts/build.mjs 從 tools.json 產生，請不要直接修改，改 tools.json 後重跑 node scripts/build.mjs -->
 <div class="wrap">
   <header class="top">
-    <p class="brand"><a href="/">${esc(site.name)}</a></p>
+    <h1 class="brand"><a href="/">${esc(site.name)}</a></h1>
     <p class="tagline">${esc(site.tagline)}</p>
   </header>
 
@@ -132,10 +139,14 @@ ${catSections}
 
 writeFileSync('index.html', html);
 
-const urls = ['/', '/about/', '/privacy/', ...tools.map((t) => `/${t.id}/`)];
+// lastmod 只用 tools.json 裡手動維護的日期（updated），改了工具或頁面就要更新那一筆的日期
+const urls = [
+  ['/', site.updated], ['/about/', site.updated], ['/privacy/', site.updated],
+  ...tools.map((t) => [`/${t.id}/`, t.updated || t.added]),
+];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((u) => `  <url><loc>${site.url}${u}</loc></url>`).join('\n')}
+${urls.map(([u, d]) => `  <url><loc>${site.url}${u}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`).join('\n')}
 </urlset>
 `;
 writeFileSync('sitemap.xml', sitemap);
