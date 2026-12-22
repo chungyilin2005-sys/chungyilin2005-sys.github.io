@@ -143,7 +143,8 @@ writeFileSync('index.html', html);
 // lastmod 只用 tools.json 裡手動維護的日期（updated），改了工具或頁面就要更新那一筆的日期
 const urls = [
   ['/', site.updated], ['/about/', site.updated], ['/privacy/', site.updated],
-  ...tools.map((t) => [`/${t.id}/`, t.updated || t.added]),
+  // pages：工具首頁以外，也要讓 Google 收錄的分頁（選填）
+  ...tools.flatMap((t) => ['', ...(t.pages || [])].map((p) => [`/${t.id}/${p}`, t.updated || t.added])),
 ];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

@@ -292,13 +292,45 @@
         "learn"
       ],
       "related": [
+        "gsat-english-site",
         "kaikou-project",
         "kana-quiz"
       ],
       "tags": [
         "給高中生"
       ],
+      "pages": [
+        "grammar-exam.html"
+      ],
       "added": "2026-12-19",
+      "show": true,
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "gsat-english-site",
+      "name": "學測英文單字表與列印字卡",
+      "desc": "查每個單字的考頻、出處和例句，照週計畫背，還能印成字卡。",
+      "category": "student",
+      "scenes": [
+        "learn"
+      ],
+      "related": [
+        "vocab-quiz",
+        "kaikou-project",
+        "kana-quiz"
+      ],
+      "tags": [
+        "給高中生",
+        "可列印",
+        "可離線",
+        "可裝到主畫面"
+      ],
+      "pages": [
+        "vocab-a.html",
+        "vocab-b.html",
+        "vocab-c.html"
+      ],
+      "added": "2026-12-22",
       "show": true,
       "updated": "2026-12-22"
     },
