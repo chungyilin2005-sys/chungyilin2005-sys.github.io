@@ -49,6 +49,7 @@ const html = `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1526421072279786" crossorigin="anonymous"></script>
 <title>${esc(site.name)}｜免費、免註冊、資料不上傳的網頁小工具</title>
 <meta name="description" content="${esc(site.name)} 收集免費的網頁小工具：購物清單、運動計時、語言練習、冥想與經典讀誦。免註冊、免下載，所有資料只存在你自己的瀏覽器，不會上傳。">
 <link rel="canonical" href="${esc(site.url)}/">
