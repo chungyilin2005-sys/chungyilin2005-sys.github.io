@@ -284,6 +284,25 @@
       "updated": "2026-12-20"
     },
     {
+      "id": "vocab-quiz",
+      "name": "學測英文單字練習",
+      "desc": "整理自歷屆學測與指考英文試題的高頻單字與片語，給高中生練習。",
+      "category": "student",
+      "scenes": [
+        "learn"
+      ],
+      "related": [
+        "kaikou-project",
+        "kana-quiz"
+      ],
+      "tags": [
+        "給高中生"
+      ],
+      "added": "2026-12-19",
+      "show": true,
+      "updated": "2026-12-22"
+    },
+    {
       "id": "tw-cn-convert",
       "name": "繁簡轉換台",
       "desc": "貼上繁體即時轉簡體，可連用語一起轉，並標出改動的字。",
