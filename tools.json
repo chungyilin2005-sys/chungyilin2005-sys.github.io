@@ -96,11 +96,13 @@
         "countdown-timer"
       ],
       "tags": [
-        "檔案不上傳"
+        "檔案不上傳",
+        "可離線",
+        "可裝到主畫面"
       ],
       "added": "2026-12-19",
       "show": true,
-      "updated": "2026-12-20"
+      "updated": "2026-12-23"
     },
     {
       "id": "bodyweight-20min",
@@ -266,11 +268,13 @@
         "meditation-player"
       ],
       "tags": [
-        "有朗讀"
+        "有朗讀",
+        "可離線",
+        "可裝到主畫面"
       ],
       "added": "2026-12-19",
       "show": true,
-      "updated": "2026-12-20"
+      "updated": "2026-12-23"
     },
     {
       "id": "xinjing",
@@ -285,11 +289,13 @@
         "meditation-player"
       ],
       "tags": [
-        "有朗讀"
+        "有朗讀",
+        "可離線",
+        "可裝到主畫面"
       ],
       "added": "2026-12-19",
       "show": true,
-      "updated": "2026-12-20"
+      "updated": "2026-12-23"
     },
     {
       "id": "vocab-quiz",
