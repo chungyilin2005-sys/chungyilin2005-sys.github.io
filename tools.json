@@ -510,6 +510,26 @@
       "added": "2026-12-20",
       "show": true,
       "updated": "2026-12-20"
+    },
+    {
+      "id": "climate-soil",
+      "name": "氣候與土壤",
+      "desc": "國中地理互動教材：轉動溫度和雨量兩個旋鈕，推出全世界的土壤，不用死背。",
+      "category": "student",
+      "scenes": [
+        "explore"
+      ],
+      "related": [
+        "relativity-class",
+        "camera-exposure"
+      ],
+      "tags": [
+        "可離線",
+        "可裝到主畫面"
+      ],
+      "added": "2026-12-25",
+      "show": true,
+      "updated": "2026-12-25"
     }
   ]
 }
