@@ -537,6 +537,26 @@
       "added": "2026-12-25",
       "show": true,
       "updated": "2026-12-25"
+    },
+    {
+      "id": "ocean-currents",
+      "name": "洋流與氣候",
+      "desc": "國中地理互動教材：先猜謎題，再用兩把鑰匙推出 13 條洋流的冷暖，不用死背。",
+      "category": "student",
+      "scenes": [
+        "explore"
+      ],
+      "related": [
+        "climate-soil",
+        "relativity-class"
+      ],
+      "tags": [
+        "可離線",
+        "可裝到主畫面"
+      ],
+      "added": "2026-12-26",
+      "show": true,
+      "updated": "2026-12-26"
     }
   ]
 }
