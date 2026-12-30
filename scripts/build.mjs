@@ -1,4 +1,5 @@
-// 從 tools.json 產生首頁 index.html 和 sitemap.xml
+// 從 tools.json 產生首頁 index.html、文章列表 articles/index.html 和 sitemap.xml，
+// 並更新各靜態頁的共用頁尾、聯絡頁的表單按鈕
 //
 // 用法（在這個 repo 的最外層資料夾執行）：
 //   node scripts/build.mjs
@@ -7,7 +8,7 @@
 // Google 最穩定認得的是一打開就寫在 HTML 裡的連結，所以首頁的工具卡片要是靜態的。
 // 改了 tools.json 之後一定要跑一次這支程式，再把 index.html、sitemap.xml 一起 commit。
 
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 
 const data = JSON.parse(readFileSync('tools.json', 'utf8'));
 const { site, categories, scenes } = data;
@@ -34,6 +35,22 @@ ${list.map(card).join('\n')}
   })
   .filter(Boolean)
   .join('\n\n');
+
+// 全站共用頁尾（工具頁的版本在 shared/nuw.js，連結要一致）
+const LINKS = [['/', '首頁'], ['/articles/', '文章'], ['/guide/', '使用說明'], ['/about/', '關於本站'], ['/privacy/', '隱私權政策'], ['/contact/', '聯絡']];
+const footer = `  <footer class="site">
+    <nav>
+${LINKS.map(([u, t]) => `      <a href="${u}">${t}</a>`).join('\n')}
+    </nav>
+  </footer>`;
+
+const articles = data.articles || [];
+const articleList = `    <ul class="grid">
+${articles.map((a) => `      <li><a class="card" href="/articles/${esc(a.id)}/">
+        <b>${esc(a.title)}</b>
+        <span class="d">${esc(a.desc)}</span>
+      </a></li>`).join('\n')}
+    </ul>`;
 
 // 只顯示至少有一個工具的情境
 const usedScenes = scenes.filter((s) => tools.some((t) => (t.scenes || []).includes(s.id)));
@@ -89,14 +106,12 @@ ${JSON.stringify({"@context":"https://schema.org","@type":"WebSite",name:site.na
 
 ${catSections}
 
-  <footer class="site">
-    <nav>
-      <a href="/about/">關於本站</a>
-      <a href="/privacy/">隱私權政策</a>
-      <a href="https://github.com/chungyilin2005-sys/chungyilin2005-sys.github.io/issues">意見回饋</a>
-    </nav>
-    <p>本站所有工具免費使用，在你的瀏覽器裡執行，你輸入的內容不會傳到任何伺服器。</p>
-  </footer>
+  <section id="articles">
+    <h2>文章</h2>
+${articleList}
+  </section>
+
+${footer}
 </div>
 <script>
 (function () {
@@ -140,9 +155,63 @@ ${catSections}
 
 writeFileSync('index.html', html);
 
+// 文章列表
+const listHtml = `<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1526421072279786" crossorigin="anonymous"></script>
+<title>文章｜${esc(site.name)}</title>
+<meta name="description" content="學測英文、國中地理、攝影入門和繁簡用語的整理文章，每篇都附可以動手練習的工具。">
+<link rel="canonical" href="${esc(site.url)}/articles/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="/shared/site.css">
+</head>
+<body>
+<!-- 這個檔案由 scripts/build.mjs 產生，請不要直接修改 -->
+<div class="wrap">
+  <header class="top">
+    <p class="brand"><a href="/">${esc(site.name)}</a></p>
+  </header>
+  <section>
+    <h1>文章</h1>
+    <p>整理做工具時用到的資料和方法。讀完可以直接打開對應的工具練習。</p>
+${articleList}
+  </section>
+${footer}
+</div>
+</body>
+</html>
+`;
+writeFileSync('articles/index.html', listHtml);
+
+// 靜態頁：換掉標記之間的內容
+const fill = (file, name, content) => {
+  const src = readFileSync(file, 'utf8');
+  const re = new RegExp(`(<!-- ${name}:start -->)[\\s\\S]*?(<!-- ${name}:end -->)`);
+  if (!re.test(src)) throw new Error(`${file} 找不到 ${name} 標記`);
+  writeFileSync(file, src.replace(re, (_, a, b) => `${a}\n${content}\n${b}`));
+};
+const staticPages = ['about', 'privacy', 'contact', 'guide', ...articles.map((a) => `articles/${a.id}`)];
+for (const p of staticPages) {
+  if (!existsSync(`${p}/index.html`)) throw new Error(`少了 ${p}/index.html`);
+  fill(`${p}/index.html`, 'site-footer', footer);
+}
+
+// 聯絡頁：表單連結填在 tools.json 的 site.contactForm
+fill('contact/index.html', 'contact-form', site.contactForm
+  ? `    <p><a class="button" href="${esc(site.contactForm)}" target="_blank" rel="noopener">填寫聯絡表單</a></p>
+    <p class="sub">表單由 Google 提供，會在新分頁開啟。</p>`
+  : `    <p class="todo">【待填】Google 表單連結：請填在 tools.json 的 contactForm，再執行 node scripts/build.mjs</p>`);
+if (!site.contactForm) console.warn('⚠ 聯絡表單連結還沒填（tools.json 的 site.contactForm），上線前請補上');
+
 // lastmod 只用 tools.json 裡手動維護的日期（updated），改了工具或頁面就要更新那一筆的日期
 const urls = [
-  ['/', site.updated], ['/about/', site.updated], ['/privacy/', site.updated],
+  ...['/', '/about/', '/privacy/', '/contact/', '/guide/', '/articles/'].map((u) => [u, site.updated]),
+  ...articles.map((a) => [`/articles/${a.id}/`, a.updated]),
   // pages：工具首頁以外，也要讓 Google 收錄的分頁（選填）
   ...tools.flatMap((t) => ['', ...(t.pages || [])].map((p) => [`/${t.id}/${p}`, t.updated || t.added])),
 ];

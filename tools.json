@@ -3,7 +3,8 @@
     "name": "NoUploadWeb",
     "url": "https://nouploadweb.com",
     "tagline": "免費、免註冊，資料只留在你的瀏覽器",
-    "updated": "2026-12-20"
+    "updated": "2026-12-30",
+    "contactForm": "https://docs.google.com/forms/d/e/1FAIpQLSfQ_TTmxCwlR0ult4jtneEAtSv1QCusvgf0Bs9aIHn-VeN5AA/viewform"
   },
   "categories": [
     {
@@ -81,7 +82,7 @@
       ],
       "added": "2026-12-20",
       "show": true,
-      "updated": "2026-12-20"
+      "updated": "2026-12-30"
     },
     {
       "id": "mp3-bookmark-player",
@@ -102,7 +103,7 @@
       ],
       "added": "2026-12-19",
       "show": true,
-      "updated": "2026-12-23"
+      "updated": "2026-12-30"
     },
     {
       "id": "bodyweight-20min",
@@ -123,7 +124,7 @@
       ],
       "added": "2026-12-14",
       "show": true,
-      "updated": "2026-12-20"
+      "updated": "2026-12-30"
     },
     {
       "id": "workout-timer",
@@ -144,7 +145,7 @@
       ],
       "added": "2026-12-19",
       "show": true,
-      "updated": "2026-12-20"
+      "updated": "2026-12-30"
     },
     {
       "id": "countdown-timer",
@@ -166,7 +167,7 @@
       ],
       "added": "2026-12-19",
       "show": true,
-      "updated": "2026-12-20"
+      "updated": "2026-12-30"
     },
     {
       "id": "kaikou-project",
@@ -188,7 +189,7 @@
       ],
       "added": "2026-12-19",
       "show": true,
-      "updated": "2026-12-20"
+      "updated": "2026-12-30"
     },
     {
       "id": "kana-quiz",
@@ -209,7 +210,7 @@
       ],
       "added": "2026-12-19",
       "show": true,
-      "updated": "2026-12-20"
+      "updated": "2026-12-30"
     },
     {
       "id": "korean-quiz",
@@ -231,7 +232,7 @@
       ],
       "added": "2026-12-19",
       "show": true,
-      "updated": "2026-12-20"
+      "updated": "2026-12-30"
     },
     {
       "id": "meditation-player",
@@ -253,7 +254,7 @@
       ],
       "added": "2026-12-19",
       "show": true,
-      "updated": "2026-12-20"
+      "updated": "2026-12-30"
     },
     {
       "id": "daodejing",
@@ -274,7 +275,7 @@
       ],
       "added": "2026-12-19",
       "show": true,
-      "updated": "2026-12-23"
+      "updated": "2026-12-30"
     },
     {
       "id": "xinjing",
@@ -295,7 +296,7 @@
       ],
       "added": "2026-12-19",
       "show": true,
-      "updated": "2026-12-23"
+      "updated": "2026-12-30"
     },
     {
       "id": "vocab-quiz",
@@ -320,7 +321,7 @@
       ],
       "added": "2026-12-19",
       "show": true,
-      "updated": "2026-12-26"
+      "updated": "2026-12-30"
     },
     {
       "id": "gsat-english-site",
@@ -343,20 +344,12 @@
       ],
       "pages": [
         "vocab-a.html",
-        "vocab-a-list.html",
         "vocab-b.html",
-        "vocab-b-list.html",
-        "vocab-b-list-2.html",
-        "vocab-b-list-3.html",
-        "vocab-b-list-4.html",
-        "vocab-c.html",
-        "vocab-c-list.html",
-        "vocab-c-list-2.html",
-        "vocab-c-list-3.html"
+        "vocab-c.html"
       ],
       "added": "2026-12-22",
       "show": true,
-      "updated": "2026-12-26"
+      "updated": "2026-12-30"
     },
     {
       "id": "tw-cn-convert",
@@ -375,7 +368,7 @@
       ],
       "added": "2026-12-20",
       "show": true,
-      "updated": "2026-12-20"
+      "updated": "2026-12-30"
     },
     {
       "id": "chiptune-studio",
@@ -395,7 +388,7 @@
       ],
       "added": "2026-12-20",
       "show": true,
-      "updated": "2026-12-20"
+      "updated": "2026-12-30"
     },
     {
       "id": "penguin-slide",
@@ -415,7 +408,7 @@
       ],
       "added": "2026-12-20",
       "show": true,
-      "updated": "2026-12-20"
+      "updated": "2026-12-30"
     },
     {
       "id": "marble-adventure",
@@ -435,7 +428,7 @@
       ],
       "added": "2026-12-20",
       "show": true,
-      "updated": "2026-12-20"
+      "updated": "2026-12-30"
     },
     {
       "id": "camera-exposure",
@@ -456,7 +449,7 @@
       ],
       "added": "2026-12-20",
       "show": true,
-      "updated": "2026-12-20"
+      "updated": "2026-12-30"
     },
     {
       "id": "little-photographer",
@@ -476,7 +469,7 @@
       ],
       "added": "2026-12-20",
       "show": true,
-      "updated": "2026-12-20"
+      "updated": "2026-12-30"
     },
     {
       "id": "relativity-class",
@@ -496,7 +489,7 @@
       ],
       "added": "2026-12-20",
       "show": true,
-      "updated": "2026-12-20"
+      "updated": "2026-12-30"
     },
     {
       "id": "attention-classroom",
@@ -516,7 +509,7 @@
       ],
       "added": "2026-12-20",
       "show": true,
-      "updated": "2026-12-20"
+      "updated": "2026-12-30"
     },
     {
       "id": "climate-soil",
@@ -536,7 +529,7 @@
       ],
       "added": "2026-12-25",
       "show": true,
-      "updated": "2026-12-25"
+      "updated": "2026-12-30"
     },
     {
       "id": "ocean-currents",
@@ -556,7 +549,67 @@
       ],
       "added": "2026-12-26",
       "show": true,
-      "updated": "2026-12-26"
+      "updated": "2026-12-30"
+    }
+  ],
+  "articles": [
+    {
+      "id": "gsat-vocab-12-weeks",
+      "title": "學測英文單字怎麼背：A、B、C 三級的分法與 12 週讀法",
+      "desc": "用 16 份歷屆試題的統計決定先背哪些字，再排成每天做得到的份量。",
+      "tools": [
+        "gsat-english-site",
+        "vocab-quiz"
+      ],
+      "updated": "2026-12-30"
+    },
+    {
+      "id": "gsat-word-families",
+      "title": "學測最常考的 30 個同字族，一次看懂詞性變化",
+      "desc": "30 組字族的出現次數、詞性與中文，以及用字尾判斷詞性的方法。",
+      "tools": [
+        "gsat-english-site",
+        "vocab-quiz"
+      ],
+      "updated": "2026-12-30"
+    },
+    {
+      "id": "gsat-grammar-points",
+      "title": "歷屆學測文法考點整理：哪幾種句型年年出現",
+      "desc": "185 題綜合測驗逐題分類，看出哪些文法最值得先讀。",
+      "tools": [
+        "vocab-quiz"
+      ],
+      "updated": "2026-12-30"
+    },
+    {
+      "id": "geography-reasoning",
+      "title": "國中地理不用死背：用推理學土壤與洋流",
+      "desc": "只問溫度、雨量和水從哪裡來，五種土壤和主要洋流都推得出來。",
+      "tools": [
+        "climate-soil",
+        "ocean-currents"
+      ],
+      "updated": "2026-12-30"
+    },
+    {
+      "id": "camera-exposure-basics",
+      "title": "光圈、快門、ISO 給新手的第一堂課：三種場景實拍設定",
+      "desc": "人像、室內小孩、夜晚車流，一步一步決定三個數字。",
+      "tools": [
+        "camera-exposure",
+        "little-photographer"
+      ],
+      "updated": "2026-12-30"
+    },
+    {
+      "id": "tw-cn-terms",
+      "title": "台灣用語和大陸用語對照：寫簡體稿最常踩的 50 個詞",
+      "desc": "實測 50 個詞，哪些會自動換對、哪些要自己改。",
+      "tools": [
+        "tw-cn-convert"
+      ],
+      "updated": "2026-12-30"
     }
   ]
 }

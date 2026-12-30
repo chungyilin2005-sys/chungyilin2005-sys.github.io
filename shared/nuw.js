@@ -6,7 +6,7 @@
  *
  * 這支程式會：
  * 1. 讀 /tools.json（首頁 repo 裡的工具清單）
- * 2. 在 #nuw-footer 畫出 3 個推薦工具、回首頁和隱私權政策的連結
+ * 2. 在 #nuw-footer 畫出相關文章、3 個推薦工具，和全站共用連結（和 scripts/build.mjs 的 LINKS 一致）
  * 3. 在瀏覽器記一筆「最近用過」（nuw:recent，只有工具 id 和時間，不含任何內容）
  *
  * 規則：出錯或沒網路時什麼都不做，留下原本那行回首頁的連結，不能讓工具本身壞掉。
@@ -71,6 +71,7 @@
       '.nuwf-card b{display:block;font-size:15px;margin-bottom:2px}' +
       '.nuwf-card span{display:block;font-size:13px;opacity:.75}' +
       '.nuwf-links{font-size:14px;margin:0 0 12px;opacity:.85}' +
+      '.nuwf-arts{margin:0 0 16px;padding-left:1.2em}.nuwf-arts a{color:inherit}' +
       '.nuwf-links a{color:inherit}';
 
     var wrap = el('nav', 'nuwf');
@@ -89,14 +90,26 @@
       });
       wrap.appendChild(ul);
     }
+    var arts = (data.articles || []).filter(function (a) { return (a.tools || []).indexOf(id) >= 0; });
+    if (arts.length) {
+      wrap.appendChild(el('h2', '', '相關文章'));
+      var al = el('ul', 'nuwf-arts');
+      arts.forEach(function (x) {
+        var li = el('li'), a = el('a', '', x.title);
+        a.href = '/articles/' + x.id + '/';
+        li.appendChild(a);
+        al.appendChild(li);
+      });
+      wrap.appendChild(al);
+    }
     var p = el('p', 'nuwf-links');
-    var home = el('a', '', 'NoUploadWeb 首頁：更多免費、資料不上傳的小工具');
-    home.href = '/';
-    var priv = el('a', '', '隱私權政策');
-    priv.href = '/privacy/';
-    p.appendChild(home);
-    p.appendChild(document.createTextNode('・'));
-    p.appendChild(priv);
+    [['/', 'NoUploadWeb 首頁'], ['/articles/', '文章'], ['/guide/', '使用說明'], ['/about/', '關於本站'],
+      ['/privacy/', '隱私權政策'], ['/contact/', '聯絡']].forEach(function (l, i) {
+      if (i) p.appendChild(document.createTextNode('｜'));
+      var a = el('a', '', l[1]);
+      a.href = l[0];
+      p.appendChild(a);
+    });
     wrap.appendChild(p);
 
     box.textContent = '';
