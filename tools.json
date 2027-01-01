@@ -540,8 +540,9 @@
         "explore"
       ],
       "related": [
-        "relativity-class",
-        "camera-exposure"
+        "ocean-currents",
+        "taiwan-map",
+        "relativity-class"
       ],
       "tags": [
         "可離線",
@@ -561,7 +562,8 @@
       ],
       "related": [
         "climate-soil",
-        "relativity-class"
+        "relativity-class",
+        "taiwan-map"
       ],
       "tags": [
         "可離線",
@@ -570,6 +572,26 @@
       "added": "2026-12-26",
       "show": true,
       "updated": "2026-12-30"
+    },
+    {
+      "id": "taiwan-map",
+      "name": "認識臺灣地圖",
+      "desc": "國中地理互動教材：地形、山脈、河流、氣候、縣市疊在同一張地圖上看，附小測驗。",
+      "category": "student",
+      "scenes": [
+        "explore"
+      ],
+      "related": [
+        "climate-soil",
+        "ocean-currents"
+      ],
+      "tags": [
+        "可離線",
+        "可裝到主畫面"
+      ],
+      "added": "2027-01-01",
+      "show": true,
+      "updated": "2027-01-01"
     }
   ],
   "articles": [
