@@ -431,6 +431,26 @@
       "updated": "2026-12-30"
     },
     {
+      "id": "pinball",
+      "name": "趣味彈珠台",
+      "desc": "按住蓄力、放開發射的直立式彈珠台，可換自己的照片當背景，照片不上傳。",
+      "category": "fun",
+      "scenes": [
+        "play"
+      ],
+      "related": [
+        "marble-adventure",
+        "penguin-slide"
+      ],
+      "tags": [
+        "可離線",
+        "可裝到主畫面"
+      ],
+      "added": "2027-01-01",
+      "show": true,
+      "updated": "2027-01-01"
+    },
+    {
       "id": "camera-exposure",
       "name": "單眼相機曝光入門",
       "desc": "轉轉光圈、快門、ISO，即時看照片怎麼變，附情境設定速查。",
