@@ -592,6 +592,26 @@
       "added": "2027-01-01",
       "show": true,
       "updated": "2027-01-01"
+    },
+    {
+      "id": "gushi19",
+      "name": "古詩十九首",
+      "desc": "十九首原文、注音、白話與錄音朗讀，可關螢幕聽。",
+      "category": "student",
+      "scenes": [
+        "explore"
+      ],
+      "related": [
+        "daodejing",
+        "xinjing"
+      ],
+      "tags": [
+        "可離線",
+        "可裝到主畫面"
+      ],
+      "added": "2027-01-02",
+      "show": true,
+      "updated": "2027-01-02"
     }
   ],
   "articles": [
