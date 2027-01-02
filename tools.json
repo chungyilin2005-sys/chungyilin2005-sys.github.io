@@ -672,6 +672,53 @@
         "tw-cn-convert"
       ],
       "updated": "2026-12-30"
+    },
+    {
+      "id": "taiwan-landforms",
+      "title": "臺灣地形一張圖看懂：五大山脈、主要河流與氣候分區",
+      "desc": "先抓住山脈的位置，河流往哪流、雨下在哪裡都推得出來。",
+      "tools": [
+        "taiwan-map",
+        "climate-soil",
+        "ocean-currents"
+      ],
+      "updated": "2027-01-02"
+    },
+    {
+      "id": "relativity-gps",
+      "title": "給小朋友講相對論：光鐘、黑洞，GPS 為什麼要校正時間",
+      "desc": "光鐘、黑洞和手機導航，三個例子講懂時間為什麼不是每個人都一樣快。",
+      "tools": [
+        "relativity-class"
+      ],
+      "updated": "2027-01-02"
+    },
+    {
+      "id": "attention-qkv",
+      "title": "高中生也懂的注意力機制：Q、K、V 用一個例子算一次",
+      "desc": "三個字、兩個數字的向量，用計算機就能算完一次 Attention。",
+      "tools": [
+        "attention-classroom"
+      ],
+      "updated": "2027-01-02"
+    },
+    {
+      "id": "kana-confusables",
+      "title": "日文 50 音怎麼背：平假名、片假名最容易混淆的 20 組",
+      "desc": "20 組最常搞混的假名，每組用一句話分辨，再排成每天做得到的份量。",
+      "tools": [
+        "kana-quiz"
+      ],
+      "updated": "2027-01-02"
+    },
+    {
+      "id": "travel-english-week",
+      "title": "出國前一週，每天 10 分鐘練旅行英文：機場、飯店、點餐",
+      "desc": "7 天練完機場、飯店、餐廳會用到的句子，重點是先開口，再看答案。",
+      "tools": [
+        "kaikou-project"
+      ],
+      "updated": "2027-01-02"
     }
   ]
 }

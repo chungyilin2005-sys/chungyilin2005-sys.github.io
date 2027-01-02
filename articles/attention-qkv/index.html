@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高中生也懂的注意力機制：Q、K、V 用一個例子算一次｜NoUploadWeb</title>
+<meta name="description" content="用「貓 喝 牛奶」三個字和二維向量，手算一次內積、除以根號 d、Softmax 和加權平均，看懂 Transformer 最核心的一行公式。">
+<link rel="canonical" href="https://nouploadweb.com/articles/attention-qkv/">
+<meta property="og:site_name" content="NoUploadWeb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="高中生也懂的注意力機制：Q、K、V 用一個例子算一次">
+<meta property="og:description" content="用「貓 喝 牛奶」三個字和二維向量，手算一次內積、除以根號 d、Softmax 和加權平均，看懂 Transformer 最核心的一行公式。">
+<meta property="og:url" content="https://nouploadweb.com/articles/attention-qkv/">
+<meta property="og:image" content="https://nouploadweb.com/icons/icon-512.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="/shared/site.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "高中生也懂的注意力機制：Q、K、V 用一個例子算一次", "description": "用「貓 喝 牛奶」三個字和二維向量，手算一次內積、除以根號 d、Softmax 和加權平均，看懂 Transformer 最核心的一行公式。", "inLanguage": "zh-Hant-TW", "datePublished": "2027-01-02", "dateModified": "2027-01-02", "mainEntityOfPage": "https://nouploadweb.com/articles/attention-qkv/", "author": {"@type": "Organization", "name": "NoUploadWeb", "url": "https://nouploadweb.com/about/"}, "publisher": {"@type": "Organization", "name": "NoUploadWeb"}}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <p class="brand"><a href="/">NoUploadWeb</a></p>
+  </header>
+  <article class="page">
+    <p class="crumb"><a href="/">首頁</a> › <a href="/articles/">文章</a></p>
+    <h1>高中生也懂的注意力機制：Q、K、V 用一個例子算一次</h1>
+<p class="sub date">2027 年 1 月 2 日</p>
+<p>ChatGPT、Claude、Gemini 這些大型語言模型，核心都是 2017 年論文〈Attention Is All You Need〉提出的 Transformer。論文裡最重要的是一行公式：</p>
+<p class="formula"><code>Attention(Q, K, V) = softmax( Q·Kᵀ ⁄ √d ) · V</code></p>
+<p>看起來很嚇人，但裡面只有高中數學會用到的東西：向量內積、除法、指數，和加權平均。這篇用一個只有三個字的句子，一步一步算給你看。</p>
+<h2>注意力在解決什麼問題</h2>
+<p>讀到「它」這個字時，你會往前找「它」指的是誰。讀到「喝」的時候，你會在意喝的是什麼。<strong>每個字都需要參考句子裡的其他字，才知道自己在這裡是什麼意思。</strong></p>
+<p>以前的模型一次讀一個字，把前面的內容壓成一份筆記往後傳，句子一長，前面的資訊就模糊了。注意力的做法是讓每個字直接看所有字，自己決定該看誰、看多少。</p>
+<h2>三把鑰匙：Q、K、V</h2>
+<p>每個字會被轉成三個向量，可以想成去圖書館找資料：</p>
+<ul>
+<li><strong>Q（Query，查詢）</strong>：我想找什麼。像你心裡的問題。</li>
+<li><strong>K（Key，鍵）</strong>：我是關於什麼的。像每本書書背上的標籤。</li>
+<li><strong>V（Value，值）</strong>：我真正的內容。像書裡寫的東西。</li>
+</ul>
+<p>拿自己的 Q 去跟每個字的 K 比對，越對得上的，就越去讀它的 V。</p>
+<h2>動手算：句子「貓 喝 牛奶」</h2>
+<p>我們站在「喝」這個字，看它怎麼分配注意力。為了好算，每個向量只用 2 個數字（真的模型會用幾百個）。</p>
+<div class="tbl"><table>
+<tr><th>字</th><th>K（標籤）</th><th>V（內容）</th></tr>
+<tr><td>貓</td><td>(1, 1)</td><td>(1, 0)</td></tr>
+<tr><td>喝</td><td>(0, 1)</td><td>(0, 1)</td></tr>
+<tr><td>牛奶</td><td>(2, 0)</td><td>(2, 2)</td></tr>
+</table></div>
+<p>「喝」的 Q 是 (1, 0.5)。這些數字是為了教學挑的，真實模型的向量是訓練出來的。</p>
+<h3>第一步：Q 和每個 K 做內積</h3>
+<p>內積就是對應位置相乘再相加，結果越大代表越相關。</p>
+<ul>
+<li>喝 · 貓：1×1 + 0.5×1 = 1.5</li>
+<li>喝 · 喝：1×0 + 0.5×1 = 0.5</li>
+<li>喝 · 牛奶：1×2 + 0.5×0 = 2</li>
+</ul>
+<p>「牛奶」的分數最高，符合直覺：「喝」最在意的是喝什麼。</p>
+<h3>第二步：除以根號 d</h3>
+<p>這裡向量有 2 個數字，d = 2，根號 2 約 1.414。三個分數變成 1.061、0.354、1.414。為什麼要除，等一下說明。</p>
+<h3>第三步：Softmax，把分數變成百分比</h3>
+<p>Softmax 先把每個分數取 e 的次方，再除以總和，讓結果都是正的、加起來剛好 100%。</p>
+<div class="tbl"><table>
+<tr><th>字</th><th>分數</th><th>e 的次方</th><th>權重</th></tr>
+<tr><td>貓</td><td>1.061</td><td>2.888</td><td>34.3%</td></tr>
+<tr><td>喝</td><td>0.354</td><td>1.424</td><td>16.9%</td></tr>
+<tr><td>牛奶</td><td>1.414</td><td>4.113</td><td>48.8%</td></tr>
+</table></div>
+<p>三個 e 的次方加起來是 8.426，每一個除以 8.426 就是權重。「喝」把將近一半的注意力放在「牛奶」，三分之一放在「貓」，自己只留一點點。</p>
+<h3>第四步：依權重把 V 混起來</h3>
+<p>把每個字的 V 乘上權重再相加：</p>
+<ul>
+<li>第一個數字：0.343×1 + 0.169×0 + 0.488×2 = 1.319</li>
+<li>第二個數字：0.343×0 + 0.169×1 + 0.488×2 = 1.145</li>
+</ul>
+<p>「喝」的新向量是 (1.319, 1.145)。它原本只是 (0, 1)，現在混進了大量「牛奶」和一些「貓」的內容，變成「貓在喝牛奶」這個情境裡的「喝」。<strong>這就是一次完整的注意力計算。</strong></p>
+<h2>為什麼要除以根號 d</h2>
+<p>真實模型的向量很長。原論文每個字的向量有 512 個數字，分給 8 個注意力頭，每個頭用 64 個。數字一多，內積會變得很大。</p>
+<p>我們可以模擬一下：把剛才的三個分數都乘以 4，變成 6、2、8，再做 Softmax，權重會變成 11.9%、0.2%、87.9%。再放大一點，「牛奶」會拿到幾乎 100%，其他字都變成 0。</p>
+<p>注意力全集中在一個字上，模型就學不到其他字的關係，訓練時也很難調整。除以根號 d，是把分數拉回適當的範圍，讓 Softmax 不要太極端。</p>
+<h2>多頭注意力：同時用好幾雙眼睛看</h2>
+<p>一組 Q、K、V 只能學到一種關係。論文讓模型同時開 8 個頭，每個頭有自己的 Q、K、V，有的可能專看「誰做了什麼」，有的看代名詞指誰，有的看時間地點。最後把 8 個頭的結果接起來，綜合判斷。</p>
+<h2>常見的誤會</h2>
+<ul>
+<li><strong>「注意力就是模型真的懂了」</strong>：注意力只是決定要參考哪些字，模型還要疊很多層、經過大量訓練，才能表現得像懂。</li>
+<li><strong>「權重最高的字就是答案」</strong>：權重只代表這一層、這一個頭在意什麼，不同層看的東西不一樣。</li>
+<li><strong>「Q、K、V 是人設定的」</strong>：範例裡的數字是我們挑的，真正的模型是從大量文字中自己學出把字變成 Q、K、V 的方法。</li>
+</ul>
+<h2>自己練習</h2>
+<p>把「喝」的 Q 改成 (0, 1)，重新算一次三個權重。哪個字會變成最受注意的？</p>
+<p><strong>提示：</strong>內積會變成 1、1、0，貓和喝的分數一樣，牛奶最低。做完 Softmax 後，貓和喝各約 40%，牛奶約 20%。</p>
+<p class="note">資料說明：公式、512 維、8 個頭、每頭 64 維出自 Vaswani 等人 2017 年的論文〈Attention Is All You Need〉（arXiv:1706.03762）；範例數字為教學用，計算結果四捨五入到小數第三位。</p>
+    <h2>接著看</h2>
+    <ul>
+      <li><a href="/attention-classroom/">Transformer 注意力互動教室：點一個字看注意力，親手算 Q、K、V</a></li>
+    </ul>
+  </article>
+<!-- site-footer:start -->
+  <footer class="site">
+    <nav>
+      <a href="/">首頁</a>
+      <a href="/articles/">文章</a>
+      <a href="/guide/">使用說明</a>
+      <a href="/about/">關於本站</a>
+      <a href="/privacy/">隱私權政策</a>
+      <a href="/contact/">聯絡</a>
+    </nav>
+  </footer>
+<!-- site-footer:end -->
+</div>
+</body>
+</html>
